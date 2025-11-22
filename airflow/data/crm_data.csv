@@ -1,0 +1,11 @@
+customer_id,customer_name,customer_age,amputation_type,prosthesis_id,prosthesis_type,purchase_date,last_training_date
+1001,prothetic1,35,below_elbow,5001,PROSTHESIS_BASIC,2024-05-15,2025-01-10
+1002,prothetic2,42,above_elbow,5002,PROSTHESIS_PREMIUM,2024-06-20,2025-01-12
+1003,prothetic3,28,below_knee,5003,PROSTHESIS_BASIC,2024-07-10,2025-01-08
+1004,prothetic4,51,above_knee,5004,PROSTHESIS_ADVANCED,2024-08-05,2025-01-15
+1005,prothetic5,39,below_elbow,5005,PROSTHESIS_PREMIUM,2024-09-12,2025-01-11
+1006,prothetic6,45,above_elbow,5006,PROSTHESIS_BASIC,2024-10-18,2025-01-09
+1007,prothetic7,33,below_knee,5007,PROSTHESIS_ADVANCED,2024-11-22,2025-01-14
+1008,prothetic8,47,above_knee,5008,PROSTHESIS_PREMIUM,2024-12-05,2025-01-13
+1009,prothetic9,29,below_elbow,5009,PROSTHESIS_BASIC,2025-01-10,2025-01-16
+1010,prothetic10,38,above_elbow,5010,PROSTHESIS_ADVANCED,2025-01-15,2025-01-17

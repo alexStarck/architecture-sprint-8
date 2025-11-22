@@ -1,0 +1,5 @@
+psycopg2-binary
+airflow-clickhouse-plugin
+airflow-providers-clickhouse
+clickhouse-driver
+clickhouse-sqlalchemy

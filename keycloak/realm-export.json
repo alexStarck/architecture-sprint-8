@@ -1,0 +1,152 @@
+{
+  "realm": "prosthesis-realm",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "user",
+        "description": "Regular user role"
+      },
+      {
+        "name": "administrator",
+        "description": "Administrator role"
+      },
+      {
+        "name": "device_user",
+        "description": "Device user role with analytics access"
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "patient1",
+      "enabled": true,
+      "email": "patient1@prosthesis.local",
+      "firstName": "Alex",
+      "lastName": "Petrov",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "securePass2024",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "username": "patient2",
+      "enabled": true,
+      "email": "patient2@prosthesis.local",
+      "firstName": "Maria",
+      "lastName": "Ivanova",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "securePass2024",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@prosthesis.local",
+      "firstName": "Dmitry",
+      "lastName": "Sidorov",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "adminSecure2024",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "administrator"
+      ]
+    },
+    {
+      "username": "device_user1",
+      "enabled": true,
+      "email": "device1@prosthesis.local",
+      "firstName": "Ivan",
+      "lastName": "Kozlov",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "devicePass2024",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "device_user"
+      ]
+    },
+    {
+      "username": "device_user2",
+      "enabled": true,
+      "email": "device2@prosthesis.local",
+      "firstName": "Olga",
+      "lastName": "Volkova",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "devicePass2024",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "device_user"
+      ]
+    },
+    {
+      "username": "device_user3",
+      "enabled": true,
+      "email": "device3@prosthesis.local",
+      "firstName": "Sergey",
+      "lastName": "Morozov",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "devicePass2024",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "device_user"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "prosthesis-frontend",
+      "enabled": true,
+      "publicClient": true,
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "http://127.0.0.1:3000/*",
+        "http://localhost:3000"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000"
+      ],
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "prosthesis-api",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "xK9mP2vQwR8tY5nB7hJ3cF6dG4sL1mN9q",
+      "bearerOnly": true
+    }
+  ]
+}
