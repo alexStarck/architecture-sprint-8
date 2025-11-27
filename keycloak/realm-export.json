@@ -1,6 +1,7 @@
 {
   "realm": "prosthesis-realm",
   "enabled": true,
+  "sslRequired": "none",
   "roles": {
     "realm": [
       {
@@ -129,16 +130,19 @@
       "redirectUris": [
         "http://localhost:3000/*",
         "http://127.0.0.1:3000/*",
-        "http://localhost:3000"
+        "http://localhost:3000",
+        "http://localhost:3000/",
+        "http://localhost:3000/#*"
       ],
       "webOrigins": [
-        "http://localhost:3000",
-        "http://127.0.0.1:3000"
+        "*"
       ],
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": false,
+      "protocol": "openid-connect",
       "attributes": {
-        "pkce.code.challenge.method": "S256"
+        "pkce.code.challenge.method": "S256",
+        "exclude.session.state.from.auth.response": "false"
       }
     },
     {

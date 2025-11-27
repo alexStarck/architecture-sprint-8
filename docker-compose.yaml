@@ -10,6 +10,8 @@ services:
       - postgres_data:/var/lib/postgresql/data
     ports:
       - "5433:5432"
+    networks:
+      - dag_sample
 
   keycloak:
     image: quay.io/keycloak/keycloak:21.1
@@ -29,6 +31,8 @@ services:
       - "8080:8080"
     depends_on:
       - keycloak_db
+    networks:
+      - dag_sample
 
   postgres:
     image: postgres:16.0
@@ -186,10 +190,14 @@ services:
       CLICKHOUSE_USER: airflow
       CLICKHOUSE_PASSWORD: airflow
       CLICKHOUSE_DB: bionicpro
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: prosthesis-realm
+      KEYCLOAK_CLIENT_ID: prosthesis-api
+      KEYCLOAK_CLIENT_SECRET: xK9mP2vQwR8tY5nB7hJ3cF6dG4sL1mN9q
     ports:
       - "8000:8000"
     depends_on:
-      postgres:
+      clickhouse:
         condition: service_healthy
     volumes:
       - ./backend:/app
@@ -201,13 +209,13 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        REACT_APP_API_URL: http://localhost:8000
+        REACT_APP_KEYCLOAK_URL: http://localhost:8080
+        REACT_APP_KEYCLOAK_REALM: prosthesis-realm
+        REACT_APP_KEYCLOAK_CLIENT_ID: prosthesis-frontend
     ports:
       - "3000:3000"
-    environment:
-      REACT_APP_API_URL: http://localhost:8000
-      REACT_APP_KEYCLOAK_URL: http://localhost:8080
-      REACT_APP_KEYCLOAK_REALM: prosthesis-realm
-      REACT_APP_KEYCLOAK_CLIENT_ID: prosthesis-frontend
     depends_on:
       - backend
       - keycloak
